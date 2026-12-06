@@ -1,5 +1,11 @@
 # android-sdk
 
+## 0.3.0
+
+### Minor Changes
+
+- [#32](https://github.com/portone-io/android-sdk/pull/32) [`d095acf`](https://github.com/portone-io/android-sdk/commit/d095acf7f9bdfd24b09bef10289c641a508f4ead) Thanks [@CirnoV](https://github.com/CirnoV)! - `@portone/browser-sdk` v0.2.1 소스 스키마에 따라 타입을 동기화합니다.
+
 ## 0.2.3
 
 ### Patch Changes

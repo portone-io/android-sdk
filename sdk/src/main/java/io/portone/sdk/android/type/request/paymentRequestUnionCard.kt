@@ -79,6 +79,15 @@ data class PaymentRequestUnionCard(
      */
     val useCardPoint: Boolean? = null,
     /**
+     * **카드 포인트 전용 결제창 호출 여부**
+     * 
+     * `true`로 설정하면 카드 포인트 전용 결제창을 바로 호출합니다.
+     * 카드 결제 중에 포인트를 함께 사용하도록 하는 `useCardPoint`와는 다른 옵션입니다.
+     * 
+     * 현재 KG이니시스만 지원하며, KG이니시스의 카드통합포인트 결제창을 바로 호출합니다.
+     */
+    val useCardPointOnly: Boolean? = null,
+    /**
      * **앱 카드만 허용할지 여부**
      */
     val useAppCardOnly: Boolean? = null,
@@ -101,6 +110,7 @@ data class PaymentRequestUnionCard(
         useFreeInterestFromMall?.let { put("useFreeInterestFromMall", useFreeInterestFromMall) }
         installment?.let { put("installment", installment.toJson()) }
         useCardPoint?.let { put("useCardPoint", useCardPoint) }
+        useCardPointOnly?.let { put("useCardPointOnly", useCardPointOnly) }
         useAppCardOnly?.let { put("useAppCardOnly", useAppCardOnly) }
         useInstallment?.let { put("useInstallment", useInstallment) }
         cardPromotion?.let { put("cardPromotion", cardPromotion.toJson()) }

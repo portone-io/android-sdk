@@ -11,6 +11,7 @@ import io.portone.sdk.android.type.entity.Popup
 import io.portone.sdk.android.type.entity.ProductType
 import io.portone.sdk.android.type.entity.SubscriptionBillingKeyMethod
 import io.portone.sdk.android.type.entity.WindowTypes
+import io.portone.sdk.android.type.request.IssueBillingKeyRequestUnionEasyPay
 import io.portone.sdk.android.type.request.SubscriptionRegistrationBypass
 import kotlinx.parcelize.Parcelize
 
@@ -55,6 +56,7 @@ data class SubscriptionRegistrationRequest(
      * 구독 등록 시 빌링키 발급 수단
      */
     val billingKeyMethod: SubscriptionBillingKeyMethod? = null,
+    val easyPay: IssueBillingKeyRequestUnionEasyPay? = null,
     /**
      * 빌링키 발급 주문 명
      */
@@ -64,6 +66,7 @@ data class SubscriptionRegistrationRequest(
      * 
      * 빌링키만 발급하는 경로에서 PG사에 주문 번호로 전달됩니다.
      * 스마트로 V2, 나이스페이먼츠 V2, 웰컴페이먼츠는 필수입니다.
+     * 간편결제는 네이버페이, KG이니시스 V2, KICC V2도 필수입니다.
      */
     val issueId: String? = null,
     /**
@@ -164,6 +167,7 @@ data class SubscriptionRegistrationRequest(
         put("subscriptionId", subscriptionId)
         put("registrationSecret", registrationSecret)
         billingKeyMethod?.let { put("billingKeyMethod", billingKeyMethod.toJson()) }
+        easyPay?.let { put("easyPay", easyPay.toJson()) }
         issueName?.let { put("issueName", issueName) }
         issueId?.let { put("issueId", issueId) }
         windowType?.let { put("windowType", windowType.toJson()) }

@@ -14,7 +14,11 @@ enum class SubscriptionBillingKeyMethod {
     /**
      * 페이팔(RT)
      */
-    PAYPAL;
+    PAYPAL,
+    /**
+     * 간편결제
+     */
+    EASY_PAY;
 
     fun toJson(): String = name
 }

@@ -24,7 +24,7 @@ internal fun browserSdkScript(
                 pgMessage: null,
                 paymentId: request.paymentId,
                 identityVerificationId: request.identityVerificationId,
-                code: "BrowserSdkLoadFailed",
+                code: "SdkLoadFailed",
                 message: "포트원 브라우저 SDK를 불러오지 못했습니다."
             });
             return;

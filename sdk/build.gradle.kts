@@ -8,6 +8,7 @@ plugins {
 android {
     namespace = "io.portone.sdk.android"
     compileSdk = 36
+    testOptions.targetSdk = 36
 
     defaultConfig {
         minSdk = 21

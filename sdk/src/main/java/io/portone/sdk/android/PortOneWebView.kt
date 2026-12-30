@@ -22,6 +22,7 @@ import io.portone.sdk.android.payment.PaymentCallback
 import io.portone.sdk.android.payment.PaymentJavascriptInterface
 import io.portone.sdk.android.paymentui.LoadPaymentUIJavascriptInterface
 import java.net.URISyntaxException
+import io.portone.sdk.android.type.entity.TransactionType
 import io.portone.sdk.android.type.response.IdentityVerificationResponse
 import io.portone.sdk.android.type.request.IdentityVerificationRequest
 import io.portone.sdk.android.type.response.IssueBillingKeyResponse
@@ -59,14 +60,12 @@ class PortOneWebView(context: Context, attrs: AttributeSet? = null) : WebView(co
                 super.onPageFinished(view, url)
                 if (url == defaultUrl) {
                     view?.evaluateJavascript(
-                        StringBuilder().append("javascript:PortOne.requestPayment(")
-                            .append(paymentRequest.toJson().toMutableMap().apply { 
-                                this["redirectUrl"] = PortOne.REDIRECT_URL 
-                            }.toJsonString()).append(")")
-                            .append(".catch(function(error){")
-                            .append("Portone.fail(error.transactionType, error.txId, error.paymentId, error.code, error.message, error.pgCode, error.pgMessage)")
-                            .append("})")
-                            .toString(),
+                        browserSdkScript(
+                            requestJson = paymentRequest.toJson().toJsonString(),
+                            transactionType = TransactionType.PAYMENT,
+                            invoke = "PortOne.requestPayment(request)",
+                            onFail = "Portone.fail(error.transactionType, error.txId, error.paymentId, error.code, error.message, error.pgCode, error.pgMessage)"
+                        ),
                         null
                     )
                 }
@@ -151,14 +150,12 @@ class PortOneWebView(context: Context, attrs: AttributeSet? = null) : WebView(co
                 super.onPageFinished(view, url)
                 if (url == defaultUrl) {
                     view?.evaluateJavascript(
-                        StringBuilder().append("javascript:PortOne.requestIssueBillingKey(")
-                            .append(issueBillingKeyRequest.toJson().toMutableMap().apply { 
-                                this["redirectUrl"] = PortOne.REDIRECT_URL 
-                            }.toJsonString()).append(")")
-                            .append(".catch(function(error){")
-                            .append("Portone.fail(error.transactionType, error.billingKey, error.code, error.message, error.pgCode, error.pgMessage)")
-                            .append("})")
-                            .toString(),
+                        browserSdkScript(
+                            requestJson = issueBillingKeyRequest.toJson().toJsonString(),
+                            transactionType = TransactionType.ISSUE_BILLING_KEY,
+                            invoke = "PortOne.requestIssueBillingKey(request)",
+                            onFail = "Portone.fail(error.transactionType, error.billingKey, error.code, error.message, error.pgCode, error.pgMessage)"
+                        ),
                         null
                     )
                 }
@@ -251,14 +248,12 @@ class PortOneWebView(context: Context, attrs: AttributeSet? = null) : WebView(co
                 super.onPageFinished(view, url)
                 if (url == defaultUrl) {
                     view?.evaluateJavascript(
-                        StringBuilder().append("javascript:PortOne.requestIdentityVerification(")
-                            .append(identityVerificationRequest.toJson().toMutableMap().apply { 
-                                this["redirectUrl"] = PortOne.REDIRECT_URL 
-                            }.toJsonString()).append(")")
-                            .append(".catch(function(error){")
-                            .append("Portone.fail(error.transactionType, error.identityVerificationTxId, error.identityVerificationId, error.code, error.message, error.pgCode, error.pgMessage)")
-                            .append("})")
-                            .toString(),
+                        browserSdkScript(
+                            requestJson = identityVerificationRequest.toJson().toJsonString(),
+                            transactionType = TransactionType.IDENTITY_VERIFICATION,
+                            invoke = "PortOne.requestIdentityVerification(request)",
+                            onFail = "Portone.fail(error.transactionType, error.identityVerificationTxId, error.identityVerificationId, error.code, error.message, error.pgCode, error.pgMessage)"
+                        ),
                         null
                     )
                 }
@@ -343,14 +338,12 @@ class PortOneWebView(context: Context, attrs: AttributeSet? = null) : WebView(co
                 super.onPageFinished(view, url)
                 if (url == defaultUrl) {
                     view?.evaluateJavascript(
-                        StringBuilder().append("javascript:PortOne.requestIssueBillingKeyAndPay(")
-                            .append(issueBillingKeyAndPayRequest.toJson().toMutableMap().apply { 
-                                this["redirectUrl"] = PortOne.REDIRECT_URL 
-                            }.toJsonString()).append(")")
-                            .append(".catch(function(error){")
-                            .append("Portone.fail(error.transactionType, error.txId, error.paymentId, error.billingKey, error.code, error.message, error.pgCode, error.pgMessage)")
-                            .append("})")
-                            .toString(),
+                        browserSdkScript(
+                            requestJson = issueBillingKeyAndPayRequest.toJson().toJsonString(),
+                            transactionType = TransactionType.ISSUE_BILLING_KEY_AND_PAY,
+                            invoke = "PortOne.requestIssueBillingKeyAndPay(request)",
+                            onFail = "Portone.fail(error.transactionType, error.txId, error.paymentId, error.billingKey, error.code, error.message, error.pgCode, error.pgMessage)"
+                        ),
                         null
                     )
                 }
@@ -437,16 +430,17 @@ class PortOneWebView(context: Context, attrs: AttributeSet? = null) : WebView(co
                 super.onPageFinished(view, url)
                 if (url == loadUIUrl) {
                     view?.evaluateJavascript(
-                        StringBuilder().append("javascript:PortOne.loadPaymentUI(")
-                            .append(loadPaymentUIRequest.toJson().toMutableMap().apply { 
-                                this["redirectUrl"] = PortOne.REDIRECT_URL 
-                            }.toJsonString()).append(",{")
-                            .append("onPaymentSuccess: (response) => { Portone.success(response.transactionType, response.txId, response.paymentId) },")
-                            .append("onPaymentFail: (error) => { Portone.fail(error.transactionType, error.txId, error.paymentId, error.code, error.message, error.pgCode, error.pgMessage)}})")
-                            .append(".catch(function(error){")
-                            .append("Portone.fail(error.transactionType, error.txId, error.paymentId, error.code, error.message, error.pgCode, error.pgMessage)")
-                            .append("})")
-                            .toString(),
+                        browserSdkScript(
+                            requestJson = loadPaymentUIRequest.toJson().toJsonString(),
+                            transactionType = TransactionType.PAYMENT,
+                            invoke = """
+                                PortOne.loadPaymentUI(request, {
+                                    onPaymentSuccess: (response) => Portone.success(response.transactionType, response.txId, response.paymentId),
+                                    onPaymentFail: fail
+                                })
+                            """.trimIndent(),
+                            onFail = "Portone.fail(error.transactionType, error.txId, error.paymentId, error.code, error.message, error.pgCode, error.pgMessage)"
+                        ),
                         null
                     )
                 }
@@ -540,16 +534,17 @@ class PortOneWebView(context: Context, attrs: AttributeSet? = null) : WebView(co
                 super.onPageFinished(view, url)
                 if (url == loadUIUrl) {
                     view?.evaluateJavascript(
-                        StringBuilder().append("javascript:PortOne.loadIssueBillingKeyUI(")
-                            .append(loadIssueBillingKeyUIRequest.toJson().toMutableMap().apply { 
-                                this["redirectUrl"] = PortOne.REDIRECT_URL 
-                            }.toJsonString()).append(",{")
-                            .append("onIssueBillingKeySuccess: (response) => { Portone.success(response.transactionType, response.billingKey) },")
-                            .append("onIssueBillingKeyFail: (error) => { Portone.fail(error.transactionType, error.billingKey, error.code, error.message, error.pgCode, error.pgMessage)}})")
-                            .append(".catch(function(error){")
-                            .append("Portone.fail(error.transactionType, error.billingKey, error.code, error.message, error.pgCode, error.pgMessage)")
-                            .append("})")
-                            .toString(),
+                        browserSdkScript(
+                            requestJson = loadIssueBillingKeyUIRequest.toJson().toJsonString(),
+                            transactionType = TransactionType.ISSUE_BILLING_KEY,
+                            invoke = """
+                                PortOne.loadIssueBillingKeyUI(request, {
+                                    onIssueBillingKeySuccess: (response) => Portone.success(response.transactionType, response.billingKey),
+                                    onIssueBillingKeyFail: fail
+                                })
+                            """.trimIndent(),
+                            onFail = "Portone.fail(error.transactionType, error.billingKey, error.code, error.message, error.pgCode, error.pgMessage)"
+                        ),
                         null
                     )
                 }
